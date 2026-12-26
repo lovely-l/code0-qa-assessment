@@ -1,0 +1,29 @@
+# Secrets and environment files
+.env
+.env.*
+*.key
+*.pem
+*secret*
+*token*
+*credential*
+
+# Never accidentally commit a cloned test repository or dependencies
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+axios/
+full-stack-fastapi-template/
+node-express-realworld-example-app/
+
+# Temporary helper artifacts
+.pydeps/
+*.tmp
+~$*.xlsx
+*.bak
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini

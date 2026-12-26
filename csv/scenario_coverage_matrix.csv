@@ -1,0 +1,10 @@
+Required Scenario (from Assessment),Mapped Test Case IDs,Target Count,Passed,Failed,Blocked,Not Executed,Coverage Status
+1. Installation and onboarding,"TC-01, TC-02, TC-03, TC-04, TC-05, TC-06, TC-27",7,0,2,0,5,Defects Found
+2. Repository understanding,"TC-07, TC-08, TC-09, TC-10, TC-14",5,1,0,0,4,In Progress
+3. File and function investigation,"TC-11, TC-12, TC-13",3,2,0,0,1,In Progress
+4. Cross-file and module investigation,"TC-15, TC-16, TC-18",3,0,1,0,2,Defects Found
+5. Dependency & relationship investigation,"TC-15, TC-16, TC-17",3,0,1,0,2,Defects Found
+6. Repeated and follow-up questions,"TC-19, TC-20",2,0,1,0,1,Defects Found
+7. Response consistency & accuracy vs source,"TC-11, TC-13, TC-19, TC-21, TC-22",5,2,1,0,2,Defects Found
+8. Error handling and recovery,"TC-30, TC-31, TC-32, TC-33, TC-34, TC-35",6,0,0,0,6,Pending Execution
+9. Usability & different user workflows,"TC-23, TC-24, TC-25, TC-26, TC-27, TC-28, TC-29",7,0,1,0,6,Defects Found

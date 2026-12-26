@@ -1,0 +1,36 @@
+Bug ID,Title,Type,Description,Environment Details,Steps to Reproduce,Expected Result,Actual Result,Severity,Priority,Status,Evidence / Source URL
+BUG-001,Internal agent-profile system message leaked into user-facing tool output,UI/Layout Defect,"During a normal read-only code trace of axios/axios, Code0's view tool hit '1 no result' and rendered an internal agent-instruction message verbatim inside the chat UI: '""/"" holds CodeZero's agent profiles, which no tool reads directly. Work from the instructions you were given; there is nothing to look up there.' This leaks internal routing/prompt instructions to end users and causes confusion during routine exploration.",Code0 v2.3.9 | Repo: axios/axios @ c044b62 | [Fill OS/VS Code/Provider],"1. Open axios/axios in VS Code with Code0 indexed.
+2. Ask Code0 to trace the full HTTP GET lifecycle from axios.get() to response, instructing it to refer to actual repository source.
+3. Expand the 'Ran view · 8 calls' tool activity block (observed 1 no result).","Tool handles an invalid/disallowed root path '/' gracefully inside the agent loop, or displays a clean user-facing message (e.g., 'Path outside repository'). Internal agent-profile instructions should never surface in the UI.","Chat tool trace printed verbatim: '""/"" holds CodeZero's agent profiles, which no tool reads directly. Work from the instructions you were given; there is nothing to look up there.'",Medium,Medium,Confirmed,"bug-reports/BUG-001_internal-profile-message-leak.md
+evidence/code0_chat_transcripts_reference.md (Chat #2)"
+BUG-002,Repeated GET lifecycle prompt omits real try/catch stack-augmentation logic in quoted Axios.prototype.request snippet,Accuracy / Consistency,"When the identical HTTP GET lifecycle prompt was executed twice (Chat #2 vs. Chat #3), Chat #3 presented a simplified code block for `Axios.prototype.request` showing only `return await this._request(configOrUrl, config);`, completely omitting the actual `try/catch` caller stack-augmentation block present in `lib/core/Axios.js:75-100` (which Chats #1 and #2 correctly described). Because it is formatted as a JS code snippet under 'The public method is in lib/core/Axios.js', it can mislead developers reading the answer.",Code0 v2.3.9 | Repo: axios/axios @ c044b62 | [Fill OS/VS Code/Provider],"1. Ask Code0 to trace the complete lifecycle of an HTTP GET request in axios/axios.
+2. Repeat the same prompt in a follow-up turn (Chat #3).
+3. Compare the quoted `Axios.prototype.request` code block against `lib/core/Axios.js:75-100`.","Quoted code blocks should reflect actual source behavior accurately (or explicitly mark omitted lines with `// ...`), matching prior verified turns.","Chat #3 displayed:
+async request(configOrUrl, config) {
+  return await this._request(configOrUrl, config);
+}
+without `try/catch` or any omission comment.",Low,Low,Confirmed,"bug-reports/BUG-002_repeated-prompt-request-snippet-omission.md
+evidence/code0_chat_transcripts_reference.md (Chat #3)
+axios lib/core/Axios.js:75-100"
+DOC-001,Onboarding & Troubleshooting docs contradict v2.3.9 OpenRouter / multi-CLI support,Documentation / Consistency,"Marketplace v2.3.9 highlights a 'free, with nothing to install' OpenRouter option and 4 CLIs (claude, codex, copilot, cursor-agent). Official 'Install and connect' still says an external coding agent must be installed first (no mention of OpenRouter), and Troubleshooting only lists Claude Code.",Public web docs vs. Marketplace v2.3.9 (checked 2026-12-26),"1. Open Marketplace page: read 'Choose how you chat' & 'Requirements'.
+2. Open docs/code0/install-and-connect: read 'Before you begin'.
+3. Open docs/code0/troubleshooting: check missing-agent section.",Docs accurately reflect v2.3.9 OpenRouter free tier and all 4 supported CLIs.,'Install and connect' claims CodeZero requires an already-installed agent first; Troubleshooting only documents Claude Code.,Medium,High,Confirmed,"bug-reports/DOC-001_onboarding-docs-vs-v239.md
+https://marketplace.visualstudio.com/items?itemName=frigga.code0"
+DOC-002,Inconsistent Command Palette prefix ('CodeZero:' vs 'Code Zero:' vs 'code0:'),Documentation / Consistency,"Three different command prefixes appear across Marketplace commands and official Troubleshooting docs, reducing Command Palette discoverability.",Public Marketplace v2.3.9 & Troubleshooting docs (checked 2026-12-26),"1. Open Marketplace Commands table.
+2. Compare 'CodeZero: Chat' vs 'Code Zero: Add a Repository...'.
+3. Check Troubleshooting for 'Check for Updates'.",Single consistent prefix ('CodeZero:') across all commands and docs.,"15 commands use 'CodeZero:', 4 repo/indexing commands use 'Code Zero:', Troubleshooting uses lowercase 'code0:'.",Low,Medium,Confirmed,"bug-reports/DOC-002_inconsistent-command-prefix.md
+https://www.frigga.cloud/docs/code0/troubleshooting"
+DOC-003,Inconsistent feature naming ('Functions' vs 'Feature Mapping'),Documentation / Consistency,"Marketplace names the trace workflow 'Functions' (CodeZero: Functions), while official docs call it 'Feature Mapping' with no cross-reference.",Public Marketplace v2.3.9 & Docs overview (checked 2026-12-26),1. Compare Marketplace Features section ('Functions') with docs/code0 ('04 · Feature Mapping').,Consistent product terminology or an explicit alias note.,Marketplace says 'Functions'; docs say 'Feature Mapping' without linking the two terms.,Low,Low,Confirmed,"bug-reports/DOC-003_functions-vs-feature-mapping.md
+https://www.frigga.cloud/docs/code0"
+DOC-004,Self-contradictory Git blame/history claim in official comparison page,Documentation / Consistency,"Frigga's 'CodeZero AI IDE vs Qoder' page affirms 'Inline blame, file history, line history' in one table and lists them as 'Not documented' in another table on the same page.",Public docs page (checked 2026-12-26),"1. Open docs/compare/codezero-vs-qoder.
+2. Compare 'History as context' row vs 'Blame, file history, line history' row.",Both tables consistently state CodeZero's blame/history support.,One table affirms support; the other says 'Not documented'.,Low,Low,Confirmed,"bug-reports/DOC-004_comparison-page-blame-contradiction.md
+https://www.frigga.cloud/docs/compare/codezero-vs-qoder"
+BUG-003,[Title of additional runtime bug],Functional Defect,[Describe defect clearly],"[OS, VS Code ver, Code0 ver, Provider, Repo + Commit SHA]","1. 
+2. 
+3. ",[Expected behavior],[Observed behavior],,,,[Attach screenshot / Output log]
+BUG-004,[Title of additional runtime bug],Functional Defect,[Describe defect clearly],"[OS, VS Code ver, Code0 ver, Provider, Repo + Commit SHA]","1. 
+2. 
+3. ",[Expected behavior],[Observed behavior],,,,[Attach screenshot / Output log]
+BUG-005,[Title of additional runtime bug],Functional Defect,[Describe defect clearly],"[OS, VS Code ver, Code0 ver, Provider, Repo + Commit SHA]","1. 
+2. 
+3. ",[Expected behavior],[Observed behavior],,,,[Attach screenshot / Output log]
