@@ -46,7 +46,7 @@ Reference summary of the **5 real CodeZero (Code0) chat interactions** captured 
 
 ### Chat #3 — Repeated HTTP GET Lifecycle Trace, Run 2 (`24s · 67k tokens · 0 tools shown`)
 - **Verified claims:** Correctly identified `InterceptorManager.clear()` (in addition to `use()` and `eject()`), core flow, `settle.js`, `transformData.js`, and response interceptors.
-- **TMP, Low):** Displayed a simplified `Axios.prototype.request` code block omitting the real `try/catch` stack-augmentation block in `lib/core/Axios.js:75-100`.
+- **Observed Defect (`BUG-003`, Low):** Displayed a simplified `Axios.prototype.request` code block omitting the real `try/catch` stack-augmentation block in `lib/core/Axios.js:75-100`.
 - **Non-Bug Analytical Notes:**
   - Token usage jumped from **26k → 67k (~2.6×)** with `0` new tool calls shown while latency dropped (`47s → 24s`) — tracked as `UX-004`.
   - Minor LLM typo `"Axios/adaptor rejection"` — intentionally **not** logged as a bug.
