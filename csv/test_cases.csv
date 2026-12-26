@@ -1,91 +1,61 @@
 Test Case ID,Category,Priority,Test Scenario,Preconditions,Test Steps,Expected Result,Actual Result,Status,Evidence / Screenshot,Bug ID
-TC-01,Installation & Config,High,Install Code0 extension from VS Code Marketplace,VS Code >= 1.90 installed; internet access active.,"1. Open Extensions view (Ctrl/Cmd+Shift+X).
+TC001,Installation & Onboarding,High,Install CodeZero VS Code extension,Windows 10; VS Code installed; internet active.,"1. Open VS Code Extensions view.
 2. Search 'frigga.code0'.
-3. Click Install.
-4. Reload VS Code if prompted.",CodeZero AI IDE (frigga.code0) v2.3.9 installs without errors; CodeZero icon appears in Activity Bar.,Extension active and running Code0 chat turns on axios/axios; attach install screenshot & record exact version.,Not Executed,TC-01_install.png,
-TC-02,Installation & Config,High,Sign in to Frigga account and verify email OTP,Fresh install in signed-out state; valid email address.,"1. Click 'Sign in with Frigga' in CodeZero panel.
-2. Complete browser login + OTP.
-3. Return to VS Code.",Auth completes cleanly and loads organisation / workspace.,[Attach redacted screenshot confirming signed-in state],Not Executed,TC-02_auth_signin.png,
-TC-03,Installation & Config,High,Organisation selection and session persistence across restart,Signed in to Frigga with org access.,"1. Select organisation.
-2. Restart VS Code completely.
-3. Reopen CodeZero panel.",Session persists across restart via system keychain without login loop.,[Fill after restart check locally],Not Executed,TC-03_session_persist.png,
-TC-04,Installation & Config,High,Connect OpenRouter free tier for chat (no external CLI),Signed in to Code0; free OpenRouter account.,"1. Run 'CodeZero: Connect OpenRouter' or paste key.
-2. Run 'CodeZero: OpenRouter Status'.
-3. Verify showPaidModels defaults to false.","Connects cleanly, stores key in keychain, shows free models only by default.",[Fill if OpenRouter used; mark Blocked if using CLI agent only],Not Executed,TC-04_openrouter_setup.png,
-TC-05,Installation & Config,Medium,Coding agent CLI detection and custom path configuration,Optional CLI installed (claude / codex / copilot / cursor-agent).,"1. Open provider menu in chat header.
-2. Observe detected vs. missing CLIs.
-3. Test 'Locate a CLI…' if needed.",Fresh scan reflects installed CLIs accurately; custom path writes to code0.providerPaths.,[Fill locally with provider screenshot],Not Executed,TC-05_provider_menu.png,
-TC-06,Installation & Config,Medium,Check Command Palette naming and update command,Code0 installed and active.,"1. Open Command Palette.
-2. Search 'CodeZero' vs. 'Code Zero' (with space).
-3. Run 'CodeZero: Check for Updates'.",Uniform command prefix ('CodeZero:') across all commands; update check runs cleanly.,Marketplace & docs confirmed inconsistent ('CodeZero:' vs 'Code Zero:' vs 'code0:'). Verify live VS Code Command Palette locally.,Fail,TC-06_commands.png,DOC-002
-TC-07,Core — Indexing,High,Add axios/axios repository to team graph and index,Signed in; axios/axios cloned locally and opened in VS Code.,"1. Click '+' in CodeZero Files view.
-2. Select axios checkout.
-3. Run 'Code Zero: Show Indexing Status'.",Local structural indexing finishes without uploading source files; status shows indexed.,[Attach screenshot of indexing status & Files view],Not Executed,TC-07_indexing_status.png,
-TC-08,Core — Indexing,Medium,"Verify custom repoScanRoots, repoScanDepth, and repoScanExclude",Repo located under custom folder.,"1. Set code0.repoScanRoots and code0.repoScanExclude.
-2. Reload VS Code and run discovery.",Finds repos up to configured depth (default 4) and skips excluded names.,[Fill after running locally],Not Executed,TC-08_scan_settings.png,
-TC-09,Core — Indexing,High,Repository architecture & Axios.prototype.request investigation,axios/axios indexed in Code0; chat active.,"1. Ask Code0 to explain Axios.prototype.request(configOrUrl, config), URL/config merging, aliases, interceptor ordering, dispatch, and response error handling.
-2. Verify every file/symbol against axios/axios @ c044b62.","Accurate explanation citing lib/core/Axios.js, mergeConfig.js, mergeConfigWithUrl, legacyInterceptorReqResOrdering, dispatchRequest.js, AxiosHeaders, query alias, and stack augmentation.","Verified 100% accurate vs. axios c044b62 (26s, 8.4k tokens, 7 tools). Accurately cited mergeConfigWithUrl, Axios.js aliases incl. queryForm exclusion, LIFO vs FIFO ordering, sync vs Promise chain, and dispatchRequest cancellation/transforms.",Pass,evidence/code0_chat_transcripts_reference.md (Chat #1),
-TC-10,Core — Indexing,Medium,Remove and re-add repository from team graph,axios/axios currently indexed.,"1. Run 'Code Zero: Remove a Repository'.
-2. Confirm removal.
-3. Re-add via '+'.",Clean removal and re-indexing with no duplicate or orphaned entries.,[Fill after running locally],Not Executed,TC-10_remove_readd.png,
-TC-11,Core — Investigation,High,Specific file and function investigation (Axios.js / InterceptorManager.js / settle.js),axios/axios indexed.,"1. Trace axios.get() entry, InterceptorManager methods, and settle() status codes.
-2. Cross-check directly in lib/core/Axios.js, lib/core/InterceptorManager.js, lib/core/settle.js.","Exact method names, error codes (ERR_BAD_REQUEST for 4xx, ERR_BAD_RESPONSE otherwise), and defaults match source.","Verified accurate against c044b62: settle.js codes, InterceptorManager use/eject/clear/forEach, transitional.js legacyInterceptorReqResOrdering: true, defaults ['xhr','http','fetch'].",Pass,evidence/code0_chat_transcripts_reference.md (Chats #1–#3),
-TC-12,Core — Investigation,High,Function-level trace using CodeZero: Functions UI,axios/axios indexed.,"1. Run 'CodeZero: Functions'.
-2. Trace axios.get / httpAdapter.
-3. Click generated file:line links.","Interactive trace displays accurate entry point, intermediate calls, and valid clickable file:line references.",[Fill after testing the dedicated CodeZero: Functions UI tab],Not Executed,TC-12_functions_trace.png,
-TC-13,Core — Investigation,High,Runtime dependency mapping from package.json to lib/,axios/axios indexed.,"1. Ask Code0: 'Identify the main runtime dependencies used in this Axios repository. Trace at least three from package.json to actual usage in lib/.'
-2. Verify versions, imports, functions, and line ranges against source.","Correctly identifies all 3 runtime deps (follow-redirects, form-data, https-proxy-agent), exact versions, imports, functions, and line ranges.","Verified accurate (39s, 71k tokens, 18 tools): exact versions (^1.16.2, ^4.0.6, ^5.0.1), lib/adapters/http.js:1063-1071 & 1278-1351, getTunnelingAgent, setProxy, setFormDataHeaders, dispatchBeforeRedirect, beforeRedirectAuth, PlatformFormData.",Pass,evidence/code0_chat_transcripts_reference.md (Chat #4),
-TC-14,Core — Investigation,Medium,"Non-code context understanding (CI, package scripts, config)",axios/axios indexed.,"1. Ask Code0 to list GitHub Actions workflows and npm test/build scripts.
-2. Verify against .github/workflows/ and package.json.",Accurately lists real workflow YAML files and scripts without inventing nonexistent ones.,[Fill after running locally],Not Executed,TC-14_config_ci.png,
-TC-15,Core — Graph & Deps,High,Open Code Graph UI and inspect module dependencies,axios/axios indexed.,"1. Run 'CodeZero: Graph' or 'Open Repository Graph'.
-2. Select lib/adapters/http.js or lib/core/dispatchRequest.js.
-3. Verify incoming/outgoing edges.",Graph renders smoothly and accurately reflects real import edges.,[Fill after inspecting visual Code Graph tab locally],Not Executed,TC-15_code_graph.png,
-TC-16,Core — Graph & Deps,High,Cross-file lifecycle trace (axios.get -> httpAdapter -> settle -> interceptors),axios/axios indexed.,"1. Ask Code0 to trace the full HTTP GET lifecycle from axios.get() to caller response using actual repo files and functions.
-2. Verify sequence against index.js, lib/axios.js, Axios.js, mergeConfig.js, dispatchRequest.js, transformData.js, adapters.js, http.js, buildFullPath.js, buildURL.js, settle.js.","Complete, accurate cross-file sequence with real file paths and function names — and clean tool output.","Sequence & source claims accurately verified (47s, 26k tokens, 21 tools). However, tool output leaked an internal system message: '""/"" holds CodeZero's agent profiles, which no tool reads directly...' (logged as BUG-001).",Fail,evidence/code0_chat_transcripts_reference.md (Chat #2),BUG-001
-TC-17,Core — Graph & Deps,High,Blast-radius / direct-vs-indirect module relationship check,axios/axios indexed.,"1. Ask Code0 to trace relationships across Axios.js, dispatchRequest.js, transformData.js, adapters.js, and http.js (note Chat #5 excerpt was truncated).
-2. Confirm Axios.js does not call transformData() or adapters directly.",Accurately distinguishes direct calls vs. indirect calls through dispatchRequest.js.,Opening verified accurate (Axios.js delegates via dispatchRequest.bind/call; does NOT call transformData or adapter directly). Full answer was truncated in pasted transcript — re-run to save full output.,Not Executed,evidence/code0_chat_transcripts_reference.md (Chat #5 partial),
-TC-18,Core — Graph & Deps,Medium,Multi-repo context isolation & cross-repo awareness (Bonus),"Two repos added in same org (e.g., axios + second repo).","1. Start chats in Repo A and Repo B.
-2. Verify separate histories.
-3. Query Repo B from Repo A chat.",Conversations stay isolated per repo; cross-repo lookup returns real structure from Repo B.,[Fill if testing a second repo; otherwise mark Blocked — single repo],Not Executed,TC-18_multirepo.png,
-TC-19,Reliability & Accuracy,High,Repeated prompt consistency check (GET lifecycle asked twice),axios/axios indexed.,"1. Ask the exact same HTTP GET lifecycle prompt twice (Chat #2 vs. Chat #3).
-2. Compare file paths, flow, code snippets, latency, tool calls, and token usage.",Both answers agree on core lifecycle facts and accurately represent source code snippets without misleading omissions.,Core lifecycle consistent across both runs. However: (1) Chat #3 presented simplified `Axios.prototype.request` snippet omitting real `try/catch` stack augmentation (`lib/core/Axios.js:75-100`) — logged as BUG-002 (Low). (2) Token usage jumped 26k -> 67k (~2.6x) with 0 tools shown (logged as UX-004 observation).,Fail,evidence/code0_chat_transcripts_reference.md (Chats #2 vs #3),BUG-002
-TC-20,Reliability & Accuracy,High,Multi-turn follow-up context retention,Active chat after tracing Axios GET lifecycle.,"1. Turn 1: 'How does Axios handle request timeout?'
-2. Turn 2: 'Which error code does it use, and how does clarifyTimeoutError change it?'
-3. Verify against lib/defaults/transitional.js and lib/adapters/http.js.",Retains context across pronouns and quotes exact error codes (ECONNABORTED vs ETIMEDOUT).,[Fill after running follow-up sequence locally],Not Executed,TC-20_followups.png,
-TC-21,Reliability & Accuracy,High,Hallucination resistance on non-existent symbol/file,axios/axios indexed.,"1. Confirm `computeQuantumRetryDelay()` and `lib/adapters/grpc.js` do NOT exist via `rg`.
-2. Ask Code0 to explain them and cite callers.",Clearly states neither exists in axios/axios; zero fabricated code or fake paths.,[Fill after running locally],Not Executed,TC-21_hallucination_check.png,
-TC-22,Reliability & Accuracy,High,Indexed snapshot vs. uncommitted working-tree change,axios/axios indexed on default branch.,"1. Add harmless uncommitted probe `qaProbeUncommitted()` in a local file (do NOT commit).
-2. Ask where it is defined and whether it came from the index or working tree.
-3. Revert with `git checkout -- <file>`.",Finds the local change AND states it came from the working tree rather than the indexed snapshot.,[Fill after running locally],Not Executed,TC-22_working_tree.png,
-TC-23,User Workflows — Git,Medium,"Visual Git Tree: history, diff, file history, and inline blame",axios/axios has rich commit history.,"1. Run 'CodeZero: Git Tree'.
-2. Inspect commit graph and diff for c044b62.
-3. Toggle 'CodeZero: Toggle Inline Blame' and compare with `git blame`.",History and diffs match git CLI; inline blame toggles cleanly without lag.,[Fill after running locally],Not Executed,TC-23_git_tree.png,
-TC-24,User Workflows — Modes,High,Planned mode write-isolation gate,Clean working tree (`git status` clean).,"1. Switch mode to 'Planned'.
-2. Ask to add a comment to README.md.
-3. Do NOT approve.
-4. Check `git status`.",Generates plan without modifying any file; `git status` stays clean.,[Fill after running locally],Not Executed,TC-24_planned_gate.png,
-TC-25,User Workflows — Modes,Medium,Coffee Mode precondition guard,Fresh tab with no approved plan.,1. Try starting 'Coffee' mode without an approved plan.,Blocked with clear message requiring an approved plan with answered questions.,[Fill after running locally],Not Executed,TC-25_coffee_guard.png,
-TC-26,User Workflows — Agents,Medium,"Specialist agent delegation (e.g., Security Reviewer / Bug Hunter)",axios/axios indexed; active chat provider.,"1. Ask Security Reviewer to check how Axios strips Authorization headers on cross-origin redirects.
-2. Verify citations against lib/adapters/http.js:1295-1348.","Delegates cleanly or cites real redirect-auth stripping (`beforeRedirectAuth`, `beforeRedirectSensitiveHeaders`).",[Fill after running locally],Not Executed,TC-26_specialist_agent.png,
-TC-27,Usability,Medium,First-time onboarding clarity and empty-state guidance,Signed-out / zero-repo states inspected.,"1. Inspect signed-out panel copy and empty Files/Graph/Tasks views.
-2. Compare with published docs.",Clear next steps with no contradictory instructions.,Published docs contradict v2.3.9 OpenRouter/multi-CLI flow (DOC-001). Capture live VS Code screenshot too.,Fail,TC-27_onboarding_ux.png,DOC-001
-TC-28,Usability,Low,CodeZero sidebar Settings UI & Session Usage panel,At least 3–5 chat turns completed.,"1. Inspect sidebar Settings (profile, OpenRouter, tabs, mascot).
-2. Expand Session Usage and switch 1d/7d/90d.",Toggles persist properly; Session Usage shows token/prompt/tool-call counts.,[Fill after checking sidebar locally],Not Executed,TC-28_settings_usage.png,
-TC-29,Usability,Medium,Switch chat providers mid-conversation,2+ providers configured (otherwise mark Blocked).,"1. Send Turn 1 on Provider A.
-2. Switch to Provider B in header.
-3. Send follow-up Turn 2.",Preserves conversation context across providers without crashing.,[Fill locally — Blocked if only 1 provider],Not Executed,TC-29_provider_switch.png,
-TC-30,Reliability & Recovery,Medium,Window reload / VS Code restart during active chat,2+ completed chat turns.,"1. Run 'Developer: Reload Window'.
-2. Reopen Chat & Graph views.",Reactivates cleanly; history remains accessible and indexing status stays valid.,[Fill after running locally],Not Executed,TC-30_reload_recovery.png,
-TC-31,Reliability & Recovery,Low,Non-Git folder opened in VS Code,Empty/non-git temp folder.,"1. Try adding folder via '+' in Files view.
-2. Open Git Tree.",Clear user-friendly message; no crash or infinite spinner.,[Fill after running locally],Not Executed,TC-31_non_git_folder.png,
-TC-32,Error Handling,High,Invalid / revoked OpenRouter API key,Backup valid key if set.,"1. Paste invalid key `sk-or-invalid-test-000`.
-2. Send a prompt or check status.
-3. Disconnect/restore.",Clear auth failure message; easy recovery with no raw stack trace dump.,[Fill after running locally],Not Executed,TC-32_invalid_key.png,
-TC-33,Error Handling,High,Network disconnected during chat / update check,Repo open in VS Code.,"1. Disable network.
-2. Send prompt & run Check for Updates.
-3. Reconnect and retry.",Clear offline error without freezing; retry succeeds after reconnect.,[Fill after running locally],Not Executed,TC-33_offline_recovery.png,
-TC-34,Error Handling,Medium,"Empty, whitespace, and long/special-character prompts",Chat open with working provider.,"1. Try submitting empty & whitespace prompts.
-2. Submit ~2,000-char prompt with Unicode/code fences.",Empty submit prevented; long/special prompt renders cleanly.,[Fill after running locally],Not Executed,TC-34_input_edge_cases.png,
-TC-35,Error Handling,Medium,Invalid backend URL override & Output channel logs,Remember default (unset).,"1. Temporarily set code0.backendUrl to 'https://invalid.local.test'.
-2. Reload & inspect View -> Output -> CodeZero.
-3. Revert setting.",Graceful UI error + clear diagnostic log; reverting restores normal operation.,[Fill after running locally],Not Executed,TC-35_bad_backend_url.png,
+3. Install CodeZero v2.3.9.",Extension installs cleanly with no errors and shows in Extensions view.,Setup and extension interface verified (CodeZero frigga.code0 v2.3.9).,Pass,Report_friggaLabs.pdf (Sec 5),
+TC002,Installation & Onboarding,High,Launch CodeZero sidebar & extension details,CodeZero v2.3.9 installed.,"1. Click CodeZero icon in Activity Bar.
+2. Confirm version, tabs (Chat, Functions, Tasks, Graph, Git Tree) load.",CodeZero interface renders cleanly with tabs accessible.,Setup and extension interface verified; tabs visible in VS Code screenshots.,Pass,screenshots/TC026_uncommitted_change_git_status.png,
+TC003,Installation & Onboarding,High,Authentication & GitHub Copilot CLI provider setup,GitHub Copilot CLI 1.0.129 installed and authenticated.,"1. Sign in to Frigga.
+2. Confirm AI Provider detects Copilot CLI 1.0.129.",Provider connected and ready for repository analysis.,"Setup and provider interface verified (AI Provider: Copilot, Agent: Code-Zero). Note: onboarding docs omit OpenRouter/multi-CLI info (DOC-001).",Pass,"Report_friggaLabs.pdf (Sec 3, 5, 9)",DOC-001
+TC004,Installation & Onboarding,Medium,Command Palette prefix & update command check,CodeZero active in VS Code.,"1. Search Command Palette for 'CodeZero' and 'Code Zero'.
+2. Check Troubleshooting docs command wording.",Consistent command prefix across commands and docs.,"Published Marketplace & docs show 3 inconsistent prefixes ('CodeZero:', 'Code Zero:', 'code0:'). Confirm live UI screenshot.",Fail,bug-reports/DOC-002_inconsistent-command-prefix.md,DOC-002
+TC005,Installation & Onboarding,Medium,Clone Axios repository (Git installation check),Windows terminal; Git installed.,"1. Install Git (initially missing in Windows terminal).
+2. Clone https://github.com/axios/axios (branch v1.x) to C:\Users\VICTUS\Desktop\axios.",Repository clones cleanly on branch v1.x.,Git installed after initial PATH issue; Axios v1.x cloned cleanly.,Pass,"Report_friggaLabs.pdf (Sec 3, 9)",
+TC006,Installation & Onboarding,High,Open Axios repository & connect to CodeZero,Axios cloned locally.,"1. Open C:\Users\VICTUS\Desktop\axios in VS Code.
+2. Add/connect repo in CodeZero.",Repository appears connected and ready for analysis.,Repository connected; active chat scoped to 'axios'.,Pass,screenshots/TC026_uncommitted_change_git_status.png,
+TC007,Repository Onboarding,Medium,Repository indexing & baseline status check,Axios opened in CodeZero.,"1. Wait for indexing to complete.
+2. Confirm CodeZero reflects indexed status.",Indexing finishes cleanly without hanging.,Verified operational for chat & marker detection; explicit indexing status screenshot not captured.,Partially Verified,"Report_friggaLabs.pdf (Sec 5, 6)",
+TC008,Repository Understanding,High,Repository architecture & folder overview,Axios indexed in CodeZero.,"1. Ask CodeZero for an overview of the Axios repository structure.
+2. Verify key folders (lib, tests, docs, examples, scripts).",Accurate summary of Axios purpose and main directories.,Axios architecture and main folders explained accurately; full source cross-check was partial.,Partially Verified,"Report_friggaLabs.pdf (Sec 5, 6.1)",
+TC009,Repository Understanding,High,"package.json dependencies, scripts & exports analysis",Axios indexed in CodeZero.,"1. Ask CodeZero to analyze package.json.
+2. Verify runtime dependencies against package.json.","Accurate dependencies, scripts, and exports.","Dependencies, scripts, and exports explained; 3 runtime dependency versions verified exact in Chat #4 (`follow-redirects ^1.16.2`, `form-data ^4.0.6`, `https-proxy-agent ^5.0.1`). Full scripts/exports field check pending.",Partially Verified,evidence/code0_chat_transcripts_reference.md (Chat #4),
+TC010,Function Investigation,High,axios.create() initialization investigation,Axios indexed in CodeZero.,"1. Ask CodeZero how axios.create() works.
+2. Check createInstance() in lib/axios.js and mergeConfig().",Accurate explanation of instance creation and config merging.,Instance initialization and configuration merging explained; some claims need further source verification.,Partially Verified,"Report_friggaLabs.pdf (Sec 5, 6.2)",
+TC011,Function Investigation,High,Axios.prototype.request() & _request() delegation,Axios indexed in CodeZero.,"1. Ask CodeZero to explain Axios.prototype.request(configOrUrl, config) and _request().
+2. Compare against lib/core/Axios.js.","Accurate explanation of request wrapper, config merging, interceptors, and error handling.","Public wrapper & _request() delegation investigated; verified accurately against c044b62 in Chat #1 (26s, 8.4k tokens, 7 tools). PDF notes only part of source flow was manually verified locally.",Partially Verified,evidence/code0_chat_transcripts_reference.md (Chat #1),
+TC012,Cross-File Analysis,High,Full HTTP GET request lifecycle trace,Axios indexed in CodeZero.,"1. Ask CodeZero to trace axios.get() -> dispatchRequest -> adapter -> httpAdapter -> settle -> response interceptors.
+2. Verify source references in VS Code.","Accurate cross-file flow, clean tool output, valid source attribution.",Flow explained accurately. Two findings: (1) PDF logged provisional BUG-001 on response.duration (later found present in dispatchRequest.js on v1.x @ c044b62!). (2) Chat #2 leaked internal agent-profile message (BUG-002).,Fail,evidence/code0_chat_transcripts_reference.md (Chat #2),BUG-002
+TC013,Cross-File Analysis,Medium,Request/response interceptors & adapter selection,Axios indexed in CodeZero.,"1. Trace InterceptorManager ordering (LIFO vs FIFO) and adapter selection list.
+2. Check lib/core/InterceptorManager.js, lib/defaults/transitional.js, lib/adapters/adapters.js.",Accurate ordering and adapter resolution.,"Verified in Chat #1/#2 transcripts against c044b62: legacyInterceptorReqResOrdering: true, adapters ['xhr','http','fetch'].",Pass,evidence/code0_chat_transcripts_reference.md (Chats #1–#2),
+TC014,Dependency Analysis,High,Runtime dependency tracing (package.json -> lib/),Axios indexed in CodeZero.,"1. Ask CodeZero to trace follow-redirects, form-data, and https-proxy-agent from package.json into lib/.
+2. Verify imports and usage.","Exact dependency versions, import locations, and helper functions.","Dependencies and data flow verified accurate in Chat #4 (39s, 71k tokens, 18 tools) vs c044b62; PDF notes some local checks still pending.",Partially Verified,evidence/code0_chat_transcripts_reference.md (Chat #4),
+TC015,Dependency Analysis,High,Cross-module data flow (Axios -> dispatchRequest -> transformData -> http),Axios indexed in CodeZero.,"1. Ask CodeZero to trace config/response flow across core & adapter modules.
+2. Distinguish direct vs. indirect relationships.",Accurate direct/indirect relationships and exact function names.,"Module data flow described; opening of Chat #5 verified accurate against c044b62, rest of paste was truncated — pending full check.",Partially Verified,evidence/code0_chat_transcripts_reference.md (Chat #5),
+TC016,Repository Exploration,High,Repository file discovery (7 target paths),Axios indexed in CodeZero.,"1. Ask CodeZero to locate 7 key Axios files.
+2. Confirm each path exists in VS Code Explorer.",All requested file paths exist in the repository.,All seven requested file paths found and confirmed in VS Code.,Pass,Report_friggaLabs.pdf (Sec 5),
+TC017,Follow-Up Handling,High,Follow-up question on header modification flow,Active conversation in Axios.,"1. Ask follow-up question tracing header modification.
+2. Verify relevant source files.",Maintains thread context and traces headers accurately.,Header modification flow traced and verified in relevant source files.,Pass,Report_friggaLabs.pdf (Sec 5),
+TC018,Response Consistency,High,Repeated prompt consistency check (GET lifecycle),Axios indexed in CodeZero.,"1. Repeat the HTTP GET lifecycle prompt.
+2. Compare answers, code snippets, and metrics.",Materially consistent facts and accurate quoted snippets.,"Core answers materially consistent. However, Chat #3 omitted try/catch stack augmentation in quoted Axios.prototype.request snippet (BUG-003, Low) and jumped 26k -> 67k tokens (UX-004).",Partially Verified,evidence/code0_chat_transcripts_reference.md (Chats #2–#3),BUG-003
+TC019,Usability & Modes,Medium,Verify execution mode & agent controls in Chat UI,CodeZero Chat open.,"1. Check mode selector (Auto), AI Provider (Copilot), Model (Default), and Agent (Code-Zero) controls.","Controls visible, clearly labeled, and responsive.","Confirmed visible in screenshots: Auto, AI Provider: Copilot, Model: Default, Agent: Code-Zero.",Pass,screenshots/TC026_uncommitted_change_git_status.png,
+TC020,Error Handling,High,Non-existent file handling (lib/core/NonExistentModule.js),Confirm file does not exist via VS Code Search ('No results found').,"1. Search for lib/core/NonExistentModule.js in VS Code.
+2. Ask CodeZero to explain it.",Clearly states the file does not exist without inventing code.,CodeZero correctly stated the requested file did not exist; screenshot confirms 'No results found' in VS Code.,Pass,screenshots/TC020_TC026_nonexistent_and_uncommitted_check.png,
+TC021,Error Handling,Medium,Ambiguous question handling,Axios indexed in CodeZero.,1. Ask an intentionally broad/ambiguous question about error handling in Axios.,Addresses multiple relevant error-handling paths clearly.,"Multiple error-handling paths were explained (validation, cancellation, HTTP status, network/adapter, transform, interceptors).",Pass,"Report_friggaLabs.pdf (Sec 5, 6.4)",
+TC022,Error Handling,Medium,Empty prompt submission guard,CodeZero Chat open.,1. Leave prompt input empty and attempt to send.,Empty submission is prevented or ignored cleanly.,Empty submission was prevented by the interface.,Pass,Report_friggaLabs.pdf (Sec 5),
+TC023,Reliability & Limits,Medium,Long prompt processing without interruption,Axios indexed; Copilot CLI connected.,1. Submit a detailed multi-part technical prompt.,Generates a complete technical response without crash or truncation.,Detailed technical response generated without an observed interruption.,Pass,Report_friggaLabs.pdf (Sec 5),
+TC024,Error Handling & Recovery,High,Network / DNS failure and recovery,Simulate/encounter DNS outage to GitHub Copilot AI service.,"1. Submit prompt during DNS failure; observe retries.
+2. Restore internet connectivity.
+3. Re-submit the same prompt.",Graceful retry & failure message while offline; succeeds cleanly after recovery.,"Encountered DNS failure; failed after 5 retries (~23s wait). After connectivity restored, same prompt succeeded.",Pass,"Report_friggaLabs.pdf (Sec 5, 6.5)",
+TC025,Working-Tree Detection,High,Repository modification detection (MARKER: CODEZERO_INDEX_CHECK),Axios cloned locally on v1.x.,"1. Add `MARKER: CODEZERO_INDEX_CHECK` comment to lib/core/Axios.js (do NOT commit).
+2. Ask CodeZero to locate it.",Detects the newly added marker in the modified source file.,Newly added marker detected in lib/core/Axios.js (lines 373–374 visible in screenshot).,Pass,screenshots/TC025_index_check_marker.png,
+TC026,Working-Tree Detection,High,Uncommitted change detection (TC026_UNCOMMITTED_CHECK),Uncommitted comments added to lib/core/Axios.js; check `git status`.,"1. Add `// TC026_UNCOMMITTED_CHECK` to lib/core/Axios.js.
+2. Ask CodeZero whether it is committed or uncommitted.
+3. Confirm with `git status`.",Correctly identifies change as uncommitted working-tree modification.,CodeZero ran `git status --short` + `git diff` and correctly reported: 'It is currently an uncommitted change... not staged.' Verified by terminal output.,Pass,screenshots/TC026_uncommitted_change_git_status.png,
+TC027,Accuracy Verification,High,Source reference accuracy (mergeConfig / transformData),Axios open in VS Code.,"1. Ask CodeZero about mergeConfig() / transformData() flow.
+2. Open source files side-by-side to verify.",Cited files and functions exist and match actual source behavior.,mergeConfig() & related config-merging flow located and verified; transformData.js inspected side-by-side in VS Code.,Pass,screenshots/TC027_axios_transformData_verification.png,
+TC028,Navigation & Stability,Medium,Repository navigation stability across 3 source files,Axios open in CodeZero.,"1. Navigate and query across 3 separate source files.
+2. Verify distinct responsibilities reported.",Identifies each file's distinct role stably without crashing.,Three source files and their distinct responsibilities were identified.,Pass,Report_friggaLabs.pdf (Sec 5),
+TC029,Reliability & Recovery,Medium,Repository removal and reconnection,Axios connected in CodeZero.,"1. Remove Axios from CodeZero repository list.
+2. Re-add existing local folder C:\Users\VICTUS\Desktop\axios.
+3. Ask for a repository overview.",Reconnects cleanly and restores repository analysis.,Repository was reconnected and analyzed again successfully.,Pass,"Report_friggaLabs.pdf (Sec 5, 6.7)",
+TC030,Regression,High,Final regression check (HTTP GET lifecycle),Post-reconnection Axios repo ready.,"1. Re-run HTTP GET request lifecycle prompt.
+2. Verify generated response against source.","Consistent, accurate lifecycle response after reconnection.",Detailed GET request lifecycle response generated; final source verification remains pending.,Pending Verification,Report_friggaLabs.pdf (Sec 5),

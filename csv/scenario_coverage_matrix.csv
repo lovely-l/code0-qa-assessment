@@ -1,10 +1,10 @@
-Required Scenario (from Assessment),Mapped Test Case IDs,Target Count,Passed,Failed,Blocked,Not Executed,Coverage Status
-1. Installation and onboarding,"TC-01, TC-02, TC-03, TC-04, TC-05, TC-06, TC-27",7,0,2,0,5,Defects Found
-2. Repository understanding,"TC-07, TC-08, TC-09, TC-10, TC-14",5,1,0,0,4,In Progress
-3. File and function investigation,"TC-11, TC-12, TC-13",3,2,0,0,1,In Progress
-4. Cross-file and module investigation,"TC-15, TC-16, TC-18",3,0,1,0,2,Defects Found
-5. Dependency & relationship investigation,"TC-15, TC-16, TC-17",3,0,1,0,2,Defects Found
-6. Repeated and follow-up questions,"TC-19, TC-20",2,0,1,0,1,Defects Found
-7. Response consistency & accuracy vs source,"TC-11, TC-13, TC-19, TC-21, TC-22",5,2,1,0,2,Defects Found
-8. Error handling and recovery,"TC-30, TC-31, TC-32, TC-33, TC-34, TC-35",6,0,0,0,6,Pending Execution
-9. Usability & different user workflows,"TC-23, TC-24, TC-25, TC-26, TC-27, TC-28, TC-29",7,0,1,0,6,Defects Found
+Required Scenario (from Assessment),Mapped Test Case IDs,Total,Pass/Verified,Partial,Fail,Pending,Coverage Status
+1. Installation and onboarding,TC001–TC007,7,5,1,1,0,Defects Found
+2. Repository understanding,"TC008, TC009, TC016",3,1,2,0,0,Partially Verified
+3. File and function investigation,"TC010, TC011, TC027",3,1,2,0,0,Partially Verified
+4. Cross-file and module investigation,"TC012, TC013, TC015, TC028",4,2,1,1,0,Defects Found
+5. Dependency & relationship investigation,"TC014, TC015",2,0,2,0,0,Partially Verified
+6. Repeated and follow-up questions,"TC017, TC018",2,1,1,0,0,Partially Verified
+"7. Consistency, accuracy & working-tree checks","TC018, TC025, TC026, TC027",4,3,1,0,0,Partially Verified
+8. Error handling and recovery,"TC020, TC021, TC022, TC023, TC024, TC029",6,6,0,0,0,Fully Passed
+9. Usability & regression,"TC019, TC030",2,1,0,0,1,Partially Verified

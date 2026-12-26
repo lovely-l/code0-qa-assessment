@@ -8,11 +8,11 @@ Reference summary of the **5 real CodeZero (Code0) chat interactions** captured 
 
 | Chat | Topic / Prompt Type | Metrics Reported | Tools | Audit Verdict | Linked TC / Bug |
 | :---: | --- | --- | :---: | :---: | --- |
-| **#1** | `Axios.prototype.request`, config merging, aliases, interceptors, dispatch & errors | `26s · 8.4k tokens` | `7` | **Accurate** | `TC-09`, `TC-11` |
-| **#2** | Full HTTP GET lifecycle trace (Run 1) | `47s · 26k tokens` | `21` | **Partially Accurate** *(internal message leak)* | `TC-16`, **`BUG-001`** |
-| **#3** | Full HTTP GET lifecycle trace (Run 2 — repeated prompt) | `24s · 67k tokens` | `0 shown` | **Partially Accurate** *(snippet omission + 2.6× tokens)* | `TC-19`, **`BUG-002`**, `UX-004` |
-| **#4** | Main runtime dependencies (`package.json` → `lib/`) | `39s · 71k tokens` | `18` | **Accurate** | `TC-13` |
-| **#5** | Cross-module config & data flow (`Axios.js` → `http.js`) | *Truncated paste* | *N/A* | **Opening Verified** *(re-run to save full output)* | `TC-17` |
+| **#1** | `Axios.prototype.request`, config merging, aliases, interceptors, dispatch & errors | `26s · 8.4k tokens` | `7` | **Accurate** | `TC011`, `TC013` |
+| **#2** | Full HTTP GET lifecycle trace (Run 1) | `47s · 26k tokens` | `21` | **Partially Accurate** *(internal message leak)* | `TC012`, **`BUG-002`** |
+| **#3** | Full HTTP GET lifecycle trace (Run 2 — repeated prompt) | `24s · 67k tokens` | `0 shown` | **Partially Accurate** *(snippet omission + 2.6× tokens)* | `TC018`, **`BUG-003`**, `UX-004` |
+| **#4** | Main runtime dependencies (`package.json` → `lib/`) | `39s · 71k tokens` | `18` | **Accurate** | `TC009`, `TC014` |
+| **#5** | Cross-module config & data flow (`Axios.js` → `http.js`) | *Truncated paste* | *N/A* | **Opening Verified** *(re-run to save full output)* | `TC015` |
 
 ---
 
@@ -36,7 +36,7 @@ Reference summary of the **5 real CodeZero (Code0) chat interactions** captured 
   - `lib/adapters/http.js:674,799-800,1579-1626` implements `wrapAsync`, `httpAdapter`, and `responseBuffer`.
   - `lib/core/settle.js` maps 4xx failures to `ERR_BAD_REQUEST` and others to `ERR_BAD_RESPONSE`.
   - `lib/core/dispatchRequest.js` measures `response.duration` using `performance.now()` / `Date.now()`.
-- **Observed Defect (`BUG-001`):**
+- **Observed Defect (`BUG-002`):**
   ```text
   Ran view · 8 calls
   1 no result
@@ -46,7 +46,7 @@ Reference summary of the **5 real CodeZero (Code0) chat interactions** captured 
 
 ### Chat #3 — Repeated HTTP GET Lifecycle Trace, Run 2 (`24s · 67k tokens · 0 tools shown`)
 - **Verified claims:** Correctly identified `InterceptorManager.clear()` (in addition to `use()` and `eject()`), core flow, `settle.js`, `transformData.js`, and response interceptors.
-- **Observed Defect (`BUG-002`, Low):** Displayed a simplified `Axios.prototype.request` code block omitting the real `try/catch` stack-augmentation block in `lib/core/Axios.js:75-100`.
+- **TMP, Low):** Displayed a simplified `Axios.prototype.request` code block omitting the real `try/catch` stack-augmentation block in `lib/core/Axios.js:75-100`.
 - **Non-Bug Analytical Notes:**
   - Token usage jumped from **26k → 67k (~2.6×)** with `0` new tool calls shown while latency dropped (`47s → 24s`) — tracked as `UX-004`.
   - Minor LLM typo `"Axios/adaptor rejection"` — intentionally **not** logged as a bug.
@@ -65,4 +65,4 @@ Reference summary of the **5 real CodeZero (Code0) chat interactions** captured 
 
 ### Chat #5 — Cross-Module Relationship Check *(Partial / Truncated Excerpt)*
 - **Verified opening claims:** `lib/core/Axios.js` invokes `dispatchRequest` indirectly via `.then(dispatchRequest.bind(this), ...)` (or directly via `dispatchRequest.call(this, newConfig)` for synchronous request interceptors) and does **not** call `transformData()` or adapters directly. `lib/core/dispatchRequest.js:70` calls `utils.toSafeFlatObject(_config)`.
-- **Action needed:** Re-run and paste the full response locally to complete `TC-17`.
+- **Action needed:** Re-run and paste the full response locally to complete `TC015`.
